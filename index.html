@@ -1,1028 +1,954 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SendHelp.in — I Don't Need Your Help. I'm Good.</title>
-    <!-- Tailwind CSS -->
+    <title>~*~ Welcome to My Corner of the Web ~*~ [Est. 2001]</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Custom animations & tactile arcade button styling */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+        /* Custom Retro Early 2000s Styling */
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap');
+
+        :root {
+            --win-gray: #c0c0c0;
+            --win-dark: #808080;
+            --win-darker: #404040;
+            --win-light: #ffffff;
+            --win-blue: #000080;
+            --win-teal: #008080;
+            --crt-green: #00ff41;
         }
-        .float-slow {
-            animation: floatSlow 3.5s ease-in-out infinite;
+
+        body {
+            background-color: #050514;
+            /* Classic 2000s CSS Tiled Starfield & Grid Background */
+            background-image: 
+                radial-gradient(#ffffff 1px, transparent 1px),
+                radial-gradient(#4d79ff 1px, transparent 1px),
+                linear-gradient(to right, rgba(0, 128, 128, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 128, 128, 0.08) 1px, transparent 1px);
+            background-size: 55px 55px, 90px 90px, 24px 24px, 24px 24px;
+            background-position: 0 0, 27px 27px, 0 0, 0 0;
+            font-family: "Verdana", "Tahoma", sans-serif;
+            color: #111111;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
         }
-        .arcade-btn {
-            box-shadow: 0 6px 0 #0284c7, 0 14px 28px rgba(14, 165, 233, 0.35);
-            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+
+        /* Retro Classic 3D Beveled Window Borders (Windows 98 / XP Classic) */
+        .win98-box {
+            background-color: var(--win-gray);
+            border-top: 2px solid var(--win-light);
+            border-left: 2px solid var(--win-light);
+            border-right: 2px solid var(--win-darker);
+            border-bottom: 2px solid var(--win-darker);
+            box-shadow: inset -1px -1px 0px var(--win-dark), inset 1px 1px 0px #dfdfdf, 4px 4px 0px rgba(0, 0, 0, 0.65);
         }
-        .arcade-btn:active {
-            transform: translateY(5px);
-            box-shadow: 0 1px 0 #0284c7, 0 4px 10px rgba(14, 165, 233, 0.25);
+
+        .win98-inset {
+            background-color: #ffffff;
+            border-top: 2px solid var(--win-dark);
+            border-left: 2px solid var(--win-dark);
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+            box-shadow: inset 1px 1px 0px #000000;
         }
-        canvas.game-surface {
-            display: block;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
+
+        .win98-titlebar {
+            background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 3px 6px;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        .win98-btn {
+            background-color: var(--win-gray);
+            border-top: 2px solid var(--win-light);
+            border-left: 2px solid var(--win-light);
+            border-right: 2px solid var(--win-darker);
+            border-bottom: 2px solid var(--win-darker);
+            box-shadow: inset -1px -1px 0px var(--win-dark);
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .win98-btn:active, .win98-btn.active {
+            border-top: 2px solid var(--win-darker);
+            border-left: 2px solid var(--win-darker);
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+            box-shadow: inset 1px 1px 0px var(--win-dark);
+            padding: 3px 7px 1px 9px;
+        }
+
+        /* Retro Pixel & Monospace Fonts */
+        .font-pixel {
+            font-family: 'VT323', monospace;
+        }
+
+        .font-typewriter {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+        }
+
+        /* Classic Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #000000;
+            color: #00ff41;
+            border: 2px inset #808080;
+            padding: 3px 0;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeAnim 24s linear infinite;
+        }
+
+        .marquee-container:hover .marquee-text {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeAnim {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Blinking 2000s Badge Effect */
+        @keyframes retroBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.15; }
+        }
+        .blink-badge {
+            animation: retroBlink 1.2s infinite;
+        }
+
+        /* Rainbow HR */
+        .rainbow-hr {
+            height: 4px;
+            border: 0;
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+        }
+
+        /* Retro Link Styling */
+        .retro-link {
+            color: #0000ee;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .retro-link:visited {
+            color: #551a8b;
+        }
+        .retro-link:hover {
+            color: #ff0000;
+            background-color: #ffff99;
+        }
+
+        /* Subtle CRT Scanline Overlay Toggleable */
+        .crt-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.18) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 6px 100%;
+            z-index: 50;
+        }
+
+        /* Custom Scrollbar (Windows 98 style) */
+        ::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dfdfdf;
+            background-image: radial-gradient(#808080 1px, transparent 1px);
+            background-size: 2px 2px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+        }
+
+        /* Stamp / Sticker Badges */
+        .web-badge {
+            width: 88px;
+            height: 31px;
+            font-family: 'VT323', monospace;
+            font-size: 13px;
+            line-height: 1.05;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #000;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.5), inset -1px -1px 0 rgba(0,0,0,0.5);
+            user-select: none;
+            text-align: center;
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col selection:bg-amber-400 selection:text-zinc-950">
+<body class="p-2 sm:p-4 md:p-6 min-h-screen flex flex-col items-center">
 
-    <!-- Minimalist Sarcastic Header -->
-    <header class="border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-amber-400 text-zinc-950 flex items-center justify-center font-black">
-                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+    <!-- Optional CRT Scanline Effect (Toggleable via top toolbar) -->
+    <div id="crtLayer" class="crt-overlay hidden"></div>
+
+    <!-- Main 2000s Centered Table-Style Wrapper (max-width 860px like classic 800x600 / 1024x768 monitors) -->
+    <div class="w-full max-w-[860px] space-y-3">
+
+        <!-- TOP BROWSER / SYSTEM STATUS BAR -->
+        <div class="win98-box p-1">
+            <div class="win98-titlebar">
+                <div class="flex items-center gap-1.5">
+                    <!-- Tiny 16x16 Floppy SVG Icon -->
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none">
+                        <rect x="1" y="1" width="14" height="14" fill="#2b579a" stroke="#fff" stroke-width="1"/>
+                        <rect x="4" y="1" width="8" height="5" fill="#d9d9d9"/>
+                        <rect x="9" y="2" width="2" height="3" fill="#2b579a"/>
+                        <rect x="3" y="8" width="10" height="6" fill="#ffffff"/>
+                        <line x1="5" y1="10" x2="11" y2="10" stroke="#808080" stroke-width="1"/>
+                        <line x1="5" y1="12" x2="11" y2="12" stroke="#808080" stroke-width="1"/>
+                    </svg>
+                    <span class="truncate">Microsoft Internet Explorer - [http://www.between-two-worlds.net/index.htm]</span>
                 </div>
-                <span class="font-extrabold text-base sm:text-lg tracking-tight">SendHelp<span class="text-amber-400">.in</span></span>
-                <span class="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">0% ASSISTANCE REQUESTED</span>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="toggleCRT()" id="crtToggleBtn" class="win98-btn text-[10px] py-0 px-1.5" title="Toggle CRT Monitor Scanlines">CRT: OFF</button>
+                    <span class="win98-btn text-[10px] py-0 px-1.5 cursor-default">_</span>
+                    <span class="win98-btn text-[10px] py-0 px-1.5 cursor-default">□</span>
+                    <span class="win98-btn text-[10px] py-0 px-1.5 cursor-default text-red-900">X</span>
+                </div>
             </div>
-            <div id="sarcastic-ticker" class="text-xs font-mono text-amber-300/90 truncate max-w-[200px] sm:max-w-md">
-                Status: Totally fine, thanks.
+
+            <!-- Classic Address Bar & Navigation -->
+            <div class="flex flex-wrap items-center gap-1.5 p-1.5 text-xs bg-[#c0c0c0] border-b border-[#808080]">
+                <span class="font-bold text-[#404040]">Address:</span>
+                <div class="win98-inset flex-1 px-2 py-0.5 text-xs font-mono text-black truncate flex items-center justify-between">
+                    <span id="domainDisplay">http://www.my-personal-corner.com/the_note.html</span>
+                    <span class="text-[10px] text-gray-500 hidden sm:inline">[100% Dial-Up Ready]</span>
+                </div>
+                <button onclick="copyDomainLink()" class="win98-btn text-xs">Copy URL</button>
+            </div>
+
+            <!-- Scrolling Marquee Ticker -->
+            <div class="marquee-container font-pixel text-base tracking-wider">
+                <div class="marquee-text">
+                    +++ WELCOME TO MY PERSONAL HOMEPAGE +++ BEST VIEWED IN 1024x768 RESOLUTION +++ PLEASE SIGN MY GUESTBOOK BEFORE YOU LEAVE! +++ CURRENT MOOD: NOSTALGIC &amp; REFLECTIVE +++ REMEMBER: 1 GB OF INTERNET USED TO LAST AN ENTIRE MONTH +++
+                </div>
             </div>
         </div>
-    </header>
 
-    <!-- Main Hero Stage -->
-    <main class="flex-grow flex flex-col items-center justify-center px-4 py-14 text-center relative overflow-hidden">
-        <!-- Subtle ambient glow -->
-        <div class="absolute w-[420px] h-[420px] rounded-full bg-sky-500/10 blur-3xl pointer-events-none -top-20"></div>
-        <div class="absolute w-[340px] h-[340px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none bottom-0 right-10"></div>
-
-        <div class="relative z-10 max-w-3xl mx-auto">
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.06] mb-5">
-                I don’t need your help. <span class="text-amber-400">I’m good.</span>
+        <!-- HEADER BANNER -->
+        <header class="win98-box p-3 sm:p-5 text-center relative overflow-hidden" style="background: linear-gradient(180deg, #000066 0%, #003399 50%, #000044 100%); color: #ffffff;">
+            <div class="inline-block px-2 py-0.5 mb-2 text-[11px] font-bold uppercase tracking-widest bg-[#ffff00] text-black border border-black shadow">
+                ★ Abdul Ajmal Saiyad's Personal Weblog ★
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-wide text-[#00ffff] drop-shadow-[2px_2px_0px_#000000]" style="font-family: 'Georgia', 'Times New Roman', serif;">
+                ~*~ Born At The Edge Of Two Worlds ~*~
             </h1>
-
-            <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
-                Keep your unsolicited advice, your life hacks, and your "quick tips." I’ve got everything under control—or I’m at least pretending I do while playing 10 weird mini-games solo.
+            <p class="mt-1.5 text-xs sm:text-sm text-[#ffff99] font-typewriter">
+                "From floppy disks to AI. From checking for a bicycle outside a friend's house to talking with intelligent machines."
             </p>
+            <div class="mt-3 flex flex-wrap justify-center items-center gap-2 text-[11px] text-white/90">
+                <span>Webmaster: <strong class="text-[#00ffff]">Abdul Ajmal Saiyad</strong></span>
+                <span>|</span>
+                <span>Last Updated: <strong class="text-[#00ff41]">October 14, 2003</strong> <em class="text-gray-300">(Synced to 2026)</em></span>
+                <span>|</span>
+                <span class="blink-badge text-[#ff66cc] font-bold">● ONLINE NOW</span>
+            </div>
+        </header>
 
-            <!-- Interactive Self-Reliance Meter & Mood Switcher -->
-            <div class="max-w-lg mx-auto mb-9 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-left">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">How "Good" Are You Right Now?</span>
-                    <span id="good-meter-label" class="text-xs font-mono font-bold text-sky-400">88% — Unbothered</span>
-                </div>
-                <input id="good-meter-slider" type="range" min="0" max="100" value="88" oninput="updateGoodMeter(this.value)"
-                    class="w-full accent-amber-400 cursor-pointer mb-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="setMoodPreset('unbothered')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-200 cursor-pointer">Unbothered</button>
-                        <button onclick="setMoodPreset('chaotic')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-200 cursor-pointer">Chaotic</button>
-                        <button onclick="setMoodPreset('petty')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-200 cursor-pointer">Mildly Petty</button>
+        <!-- MAIN 2-COLUMN LAYOUT (Classic Sidebar + Main Note Content) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+
+            <!-- LEFT SIDEBAR (3.5 / 12 cols -> 4 cols) -->
+            <aside class="md:col-span-4 space-y-3">
+
+                <!-- Navigation Box -->
+                <div class="win98-box p-1">
+                    <div class="win98-titlebar">
+                        <span>📁 Site Navigation</span>
                     </div>
-                    <button onclick="pokeThePage()" class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-[11px] font-mono text-amber-300 font-bold cursor-pointer">
-                        Poke Me
-                    </button>
-                </div>
-                <p id="interactive-reply" class="text-xs font-mono text-zinc-400 mt-3 pt-2.5 border-t border-zinc-800/80">
-                    Tip of the day: Nobody asked for a tip of the day.
-                </p>
-            </div>
-
-            <!-- THE BUTTON: Opens the 10 Creative Games Vault -->
-            <div class="flex flex-col items-center gap-4">
-                <button id="open-games-btn" onclick="openGamesVault()" class="arcade-btn float-slow inline-flex items-center gap-3 bg-sky-500 hover:bg-sky-400 text-zinc-950 font-black text-base sm:text-lg px-8 py-4 rounded-2xl cursor-pointer">
-                    <i data-lucide="gamepad-2" class="w-6 h-6"></i>
-                    <span>OPEN THE 10 CREATIVE GAMES</span>
-                    <span class="text-xs font-mono bg-zinc-950 text-sky-400 px-2.5 py-1 rounded-lg">10/10</span>
-                </button>
-
-                <button onclick="cycleSarcasm()" class="text-xs font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-4 cursor-pointer">
-                    Need a reminder of how self-sufficient you are? Click here.
-                </button>
-            </div>
-
-            <!-- Cheeky Status Cards -->
-            <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                <div class="bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4">
-                    <div class="text-xs font-mono text-amber-400 font-bold mb-1">HELP DESK</div>
-                    <div class="text-sm font-bold text-white">Closed Permanently</div>
-                    <div class="text-xs text-zinc-500 mt-0.5">Nobody asked anyway.</div>
-                </div>
-                <div class="bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4">
-                    <div class="text-xs font-mono text-sky-400 font-bold mb-1">CONFIDENCE LEVEL</div>
-                    <div class="text-sm font-bold text-white">Unreasonably High</div>
-                    <div class="text-xs text-zinc-500 mt-0.5">Backed by zero evidence.</div>
-                </div>
-                <div class="bg-zinc-900/80 border border-zinc-800/90 rounded-2xl p-4">
-                    <div class="text-xs font-mono text-emerald-400 font-bold mb-1">SOLO ARCADE</div>
-                    <div class="text-sm font-bold text-white">10 Creative Games Inside</div>
-                    <div class="text-xs text-zinc-500 mt-0.5">Play solo. Win alone.</div>
-                </div>
-            </div>
-
-            <!-- Funny About Me Bio & Contact Aju Footer Section -->
-            <section class="mt-8 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 text-left">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold mb-1">
-                            About Me (Written Without Supervision)
+                    <nav class="p-2.5 bg-[#efefef] text-xs space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-800 font-bold">»</span>
+                            <a href="#the-note" class="retro-link font-bold">Read The Note (Main)</a>
                         </div>
-                        <p class="text-sm text-zinc-300 leading-relaxed">
-                            Hi, I’m Aju. I build things, ignore instructions, play 10 mini-games alone to feel powerful, and still say <span class="text-white font-semibold">"I’m good"</span> even when my Wi-Fi drops mid-sentence.
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-800 font-bold">»</span>
+                            <a href="#timeline-box" class="retro-link">The Transformation Timeline</a>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-800 font-bold">»</span>
+                            <button onclick="openGuestbook()" class="retro-link text-left">Sign My Guestbook! <span class="text-[10px] bg-red-600 text-white px-1 font-bold blink-badge">NEW!</span></button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-800 font-bold">»</span>
+                            <button onclick="triggerDialUpModal()" class="retro-link text-left">Connect to 56k Dial-Up</button>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Mini Winamp-Inspired Retro Synth Player -->
+                <div class="win98-box p-1">
+                    <div class="win98-titlebar" style="background: linear-gradient(90deg, #1b1b1b 0%, #3a3a52 100%);">
+                        <span class="text-[#00ff41] font-pixel text-sm tracking-wider">⚡ WINAMP v2.91</span>
+                        <span class="text-[10px] text-gray-300">128 kbps</span>
+                    </div>
+                    <div class="bg-[#191923] text-[#00ff41] p-2.5 font-pixel border-2 inset border-[#404040]">
+                        <div class="flex justify-between items-center bg-black px-2 py-1 border border-[#33334d] mb-2">
+                            <span id="trackTimer" class="text-xl tracking-widest">00:00</span>
+                            <div class="text-right leading-tight">
+                                <div class="text-xs text-[#ffff00] truncate max-w-[140px]" id="trackTitle">01. Midnight_Modem.mid</div>
+                                <div class="text-[11px] text-cyan-400">STEREO • 44kHz</div>
+                            </div>
+                        </div>
+                        <!-- Fake Visualizer Bars -->
+                        <div id="visualizer" class="h-6 bg-black border border-[#33334d] mb-2 flex items-end justify-around px-1 py-0.5 gap-0.5">
+                            <div class="w-1.5 bg-[#00ff41] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-2 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#ffff00] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-3 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#ff3300] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-2 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#ffff00] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-2 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#ffff00] h-3 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-1 transition-all duration-150"></div>
+                            <div class="w-1.5 bg-[#00ff41] h-2 transition-all duration-150"></div>
+                        </div>
+                        <div class="flex justify-between gap-1">
+                            <button onclick="toggleRetroMusic()" id="playMusicBtn" class="win98-btn flex-1 text-xs">▶ PLAY MIDI</button>
+                            <button onclick="stopRetroMusic()" class="win98-btn text-xs">■ STOP</button>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1.5 leading-tight font-sans">
+                            *Synthesizes nostalgic ambient MIDI chimes in your browser.
                         </p>
                     </div>
-                    <button id="contact-aju-btn" onclick="contactAju()"
-                        class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs sm:text-sm cursor-pointer transition">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        <span>Contact Aju</span>
-                    </button>
                 </div>
-                <div id="aju-contact-reply" class="hidden mt-3 pt-3 border-t border-zinc-800/80 text-xs font-mono text-sky-400"></div>
-            </section>
+
+                <!-- Nostalgia Checklist / Status Box -->
+                <div class="win98-box p-1">
+                    <div class="win98-titlebar">
+                        <span>💾 Memory Bank (1.44 MB)</span>
+                    </div>
+                    <div class="p-2.5 bg-[#fffff0] text-xs space-y-2 border-t border-gray-400">
+                        <div class="font-bold text-[#000080] border-b border-dashed border-gray-400 pb-1">
+                            Things We Used To Know:
+                        </div>
+                        <ul class="space-y-1.5 text-[11px] text-gray-800">
+                            <li>🚲 Bicycle outside = Friend is home</li>
+                            <li>💿 1.44 MB Floppy Disk limit</li>
+                            <li>🌐 1 GB data / month rationed</li>
+                            <li>🖱️ Cleaning the rubber mouse ball</li>
+                            <li>📸 Instagram before Stories &amp; Reels</li>
+                            <li>🤖 Witnessing the rise of AI</li>
+                        </ul>
+                        <div class="pt-1">
+                            <div class="text-[10px] text-gray-600 mb-0.5">Storage Used: 1.38 MB / 1.44 MB</div>
+                            <div class="w-full h-3 bg-gray-300 border border-gray-600 p-0.5">
+                                <div class="h-full bg-[#000080]" style="width: 94%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classic Visitor Hit Counter -->
+                <div class="win98-box p-2 text-center bg-[#c0c0c0]">
+                    <div class="text-[11px] font-bold mb-1 text-black">You Are Visitor Number:</div>
+                    <div id="hitCounter" class="inline-block bg-black text-[#00ff41] font-pixel text-2xl tracking-[0.2em] px-3 py-0.5 border-2 inset border-gray-600 shadow-inner">
+                        004829
+                    </div>
+                    <div class="text-[10px] text-gray-700 mt-1">Since November 2001</div>
+                </div>
+
+                <!-- 88x31 Web Badges -->
+                <div class="win98-box p-2 bg-[#c0c0c0]">
+                    <div class="text-[10px] font-bold text-center mb-1.5 uppercase text-gray-700">Webring &amp; Badges</div>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                        <div class="web-badge bg-[#000080] text-white">
+                            <span class="text-[#ffff00]">MADE WITH</span>
+                            <span>NOTEPAD.EXE</span>
+                        </div>
+                        <div class="web-badge bg-[#008080] text-white">
+                            <span>BEST VIEWED</span>
+                            <span class="text-[#00ff41]">800x600 CRT</span>
+                        </div>
+                        <div class="web-badge bg-[#800000] text-white">
+                            <span class="text-[#ffcc00]">NO ALGORITHMS</span>
+                            <span>100% HUMAN</span>
+                        </div>
+                        <div class="web-badge bg-[#222222] text-[#00ffff]">
+                            <span>Y2K</span>
+                            <span class="text-white">SURVIVOR</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- MAIN CONTENT AREA (8 / 12 cols) -->
+            <main id="the-note" class="md:col-span-8 space-y-3">
+
+                <!-- Notepad / WordPad Style Window Containing Your Exact Note -->
+                <article class="win98-box p-1">
+                    <div class="win98-titlebar">
+                        <div class="flex items-center gap-1.5">
+                            <!-- Notepad Icon -->
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000" stroke-width="1"/>
+                                <line x1="4" y1="4" x2="12" y2="4" stroke="#000080" stroke-width="1"/>
+                                <line x1="4" y1="7" x2="12" y2="7" stroke="#404040" stroke-width="1"/>
+                                <line x1="4" y1="10" x2="12" y2="10" stroke="#404040" stroke-width="1"/>
+                                <line x1="4" y1="13" x2="9" y2="13" stroke="#404040" stroke-width="1"/>
+                            </svg>
+                            <span>my_note.txt - Notepad</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="changeFontSize(-1)" class="win98-btn text-[10px] py-0 px-1.5" title="Decrease Text Size">A-</button>
+                            <button onclick="changeFontSize(1)" class="win98-btn text-[10px] py-0 px-1.5" title="Increase Text Size">A+</button>
+                            <button onclick="copyNoteText()" class="win98-btn text-[10px] py-0 px-1.5" title="Copy Note to Clipboard">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Classic Notepad Menu Strip -->
+                    <div class="bg-[#c0c0c0] px-2 py-0.5 text-[11px] text-black border-b border-[#808080] flex gap-3 select-none">
+                        <span><u>F</u>ile</span>
+                        <span><u>E</u>dit</span>
+                        <span><u>S</u>earch</span>
+                        <span><u>H</u>elp</span>
+                    </div>
+
+                    <!-- Note Paper Body -->
+                    <div id="noteContainer" class="win98-inset p-4 sm:p-7 bg-[#fffef8] text-[#141414] leading-relaxed text-[15px] sm:text-[16px]" style="font-family: 'Georgia', 'Times New Roman', serif;">
+                        
+                        <!-- Decorative Era Header inside the Note -->
+                        <div class="border-b-2 border-double border-gray-400 pb-3 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-[#000080] font-bold">Entry #001 // Personal Reflection</span>
+                                <h2 class="text-xl sm:text-2xl font-bold text-black mt-0.5">At the Edge of Two Worlds</h2>
+                            </div>
+                            <span class="text-xs font-typewriter bg-[#ffffcc] border border-gray-400 px-2 py-1 self-start sm:self-auto">
+                                Status: Witnessing History
+                            </span>
+                        </div>
+
+                        <!-- THE USER'S NOTE (Preserved faithfully with subtle typographic pacing) -->
+                        <div id="noteTextBody" class="space-y-4">
+                            <p class="first-letter:text-4xl first-letter:font-bold first-letter:text-[#000080] first-letter:float-left first-letter:mr-2 first-letter:leading-none">
+                                Sometimes I think about what a strange time it was to be born into.
+                            </p>
+
+                            <p class="font-bold text-[#000080]">
+                                I was born at the edge of two worlds.
+                            </p>
+
+                            <p>
+                                I grew up watching the world slowly move from offline to online.
+                            </p>
+
+                            <p>
+                                I remember floppy disks, scrolling-ball mice, and computers that felt like machines rather than windows into the entire world. I remember when 1 GB of internet for an entire month was something you had to manage carefully. You couldn't casually stream everything. The internet was something you used, not something you lived inside.
+                            </p>
+
+                            <p class="bg-[#f4f7ff] border-l-4 border-[#000080] pl-3 py-2 italic text-gray-800">
+                                I remember checking if a friend was home by simply looking for his bicycle outside the house. No WhatsApp. No location sharing. No "last seen." If the bicycle was there, you knew your friend was probably home.
+                            </p>
+
+                            <p class="font-bold text-gray-900 pt-1">
+                                Then everything started changing.
+                            </p>
+
+                            <p>
+                                I watched mobile phones evolve from simple calling and texting devices into cameras, music players, maps, wallets, televisions, and eventually computers in our pockets.
+                            </p>
+
+                            <p>
+                                I remember MySpace, early Facebook, and the old Instagram—Instagram before Stories, Reels and even DMs. I remember when WhatsApp introduced video calling and it genuinely felt like the future had arrived.
+                            </p>
+
+                            <p class="font-bold text-gray-900 pt-1">
+                                Then social media changed.
+                            </p>
+
+                            <p>
+                                At first, it was about connecting with people. Slowly, it became about likes, views, followers, notifications and attention.
+                            </p>
+
+                            <p>
+                                We started scrolling for a few minutes and somehow lost an hour.
+                            </p>
+
+                            <p>
+                                The internet became incredibly good at learning what we liked, what angered us, what frightened us, and what kept us watching.
+                            </p>
+
+                            <div class="my-4 p-3 bg-[#fff9db] border border-dashed border-[#808080] font-typewriter text-sm sm:text-base space-y-1.5">
+                                <p>We thought we were using social media.</p>
+                                <p class="font-bold text-[#800000]">Eventually, social media learned how to use us.</p>
+                                <p class="font-bold text-black">Our attention became the product.</p>
+                            </div>
+
+                            <p>
+                                And while technology gave us access to more knowledge than any generation before us, it also trained us to constantly seek stimulation. Boredom became uncomfortable. Silence became uncomfortable. Even waiting became something we had to fill with a screen.
+                            </p>
+
+                            <p class="font-bold text-[#000080] pt-1">
+                                And then came artificial intelligence.
+                            </p>
+
+                            <p>
+                                Now, after watching the world go from floppy disks to smartphones, from MySpace to algorithms, from basic messaging to video calls, I am alive to witness machines becoming capable of understanding, creating, reasoning and potentially moving toward something we once only imagined in science fiction: superintelligence.
+                            </p>
+
+                            <p class="font-bold text-gray-900">
+                                Think about that timeline.
+                            </p>
+
+                            <!-- Visual Timeline Callout inside the Note -->
+                            <div id="timeline-box" class="my-4 p-3.5 bg-[#efefef] border-2 inset border-gray-400 font-typewriter text-sm space-y-1.5">
+                                <div class="text-xs font-bold uppercase text-gray-600 mb-2">[ ERA_PROGRESSION.LOG ]</div>
+                                <p>► I was born in a world that was still mostly <strong>offline</strong>.</p>
+                                <p>► I watched it become <strong>connected</strong>.</p>
+                                <p>► Then <strong>social</strong>.</p>
+                                <p>► Then <strong>algorithmic</strong>.</p>
+                                <p>► And now increasingly <strong>intelligent</strong>.</p>
+                            </div>
+
+                            <p>
+                                I don't know where the next chapter will take us.
+                            </p>
+
+                            <p>
+                                But I know how extraordinary it is that I get to witness it.
+                            </p>
+
+                            <p class="font-bold text-gray-900">
+                                From floppy disks to AI.
+                            </p>
+
+                            <p>
+                                From checking for a bicycle outside a friend's house to talking with intelligent machines from anywhere in the world.
+                            </p>
+
+                            <p>
+                                The world has changed beyond recognition.
+                            </p>
+
+                            <p>
+                                And somehow, I was there for the whole transformation.
+                            </p>
+
+                            <p class="text-lg font-bold text-[#000080] pt-2">
+                                The story isn't over. It's only getting started..
+                            </p>
+                        </div>
+
+                        <hr class="rainbow-hr my-6">
+
+                        <!-- Author Sign-Off -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-typewriter text-gray-600">
+                            <div>
+                                <span>~ Written by <strong class="text-[#000080]">Abdul Ajmal Saiyad</strong> from a quiet corner of the internet ~</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openGuestbook()" class="win98-btn">✍️ Leave a Note in Guestbook</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notepad Bottom Status Bar -->
+                    <div class="bg-[#c0c0c0] px-2 py-0.5 text-[11px] text-gray-700 border-t border-white flex justify-between font-mono">
+                        <span>Ln 42, Col 1</span>
+                        <span>UTF-8 | Windows (CRLF)</span>
+                    </div>
+                </article>
+
+                <!-- Mini Interactive "Guestbook" Section Below the Note -->
+                <section class="win98-box p-1">
+                    <div class="win98-titlebar">
+                        <span>📖 Public Guestbook (Recent Signatures)</span>
+                        <button onclick="openGuestbook()" class="win98-btn text-[10px] py-0 px-2">+ Sign Guestbook</button>
+                    </div>
+                    <div id="guestbookEntries" class="p-3 bg-[#f5f5f5] space-y-2.5 max-h-60 overflow-y-auto text-xs">
+                        <!-- Pre-populated nostalgic entries -->
+                        <div class="win98-inset p-2 bg-white">
+                            <div class="flex justify-between text-[11px] text-gray-500 border-b border-gray-200 pb-1 mb-1">
+                                <span>From: <strong class="text-[#000080]">SkaterBoi99</strong> (ICQ: 14829104)</span>
+                                <span>Oct 12, 2003</span>
+                            </div>
+                            <p class="text-gray-800">Whoa, that part about checking for your friend's bicycle outside their house hit right in the feels!! Cool site dude, added u to my links page!</p>
+                        </div>
+                        <div class="win98-inset p-2 bg-white">
+                            <div class="flex justify-between text-[11px] text-gray-500 border-b border-gray-200 pb-1 mb-1">
+                                <span>From: <strong class="text-[#800080]">CyberDreamer_2000</strong></span>
+                                <span>Dec 09, 2026</span>
+                            </div>
+                            <p class="text-gray-800">Reading this in the age of AI feels surreal. We really were the bridge generation. Never take this page down.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
         </div>
-    </main>
 
-    <!-- =========================================================================
-         INSIDE THE BUTTON: 10 CREATIVE GAMES VAULT MODAL
-    ========================================================================== -->
-    <div id="games-vault-modal" class="fixed inset-0 z-50 hidden bg-zinc-950/90 backdrop-blur-md flex flex-col">
-        <!-- Vault Top Bar -->
-        <div class="border-b border-zinc-800 bg-zinc-950 px-4 sm:px-6 h-16 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-400 font-mono text-xs font-bold">
-                    10 CREATIVE GAMES
-                </span>
-                <span id="active-game-label" class="font-bold text-sm sm:text-base text-white truncate">
-                    Pick a game—I don't care which one.
-                </span>
+        <!-- FOOTER -->
+        <footer class="win98-box p-3 text-center text-xs bg-[#c0c0c0] space-y-1.5">
+            <div class="flex flex-wrap justify-center gap-3 text-[11px]">
+                <a href="#the-note" class="retro-link">Top of Page</a>
+                <span>|</span>
+                <button onclick="openGuestbook()" class="retro-link">Sign Guestbook</button>
+                <span>|</span>
+                <button onclick="copyDomainLink()" class="retro-link">Bookmark This Page</button>
+                <span>|</span>
+                <button onclick="triggerDialUpModal()" class="retro-link">Modem Diagnostics</button>
             </div>
-            <button onclick="closeGamesVault()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">
-                <i data-lucide="x" class="w-4 h-4"></i>
-                <span>I'm Done</span>
-            </button>
+            <p class="text-[11px] text-gray-700">
+                © 2001–2026 <strong>Abdul Ajmal Saiyad</strong>. Built with pure HTML &amp; Nostalgia. No cookies, no tracking, no algorithms.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- CUSTOM RETRO MODAL: SIGN GUESTBOOK (Replaces alert/prompt) -->
+    <div id="guestbookModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-40">
+        <div class="win98-box w-full max-w-md p-1">
+            <div class="win98-titlebar">
+                <span>✍️ Sign My Guestbook</span>
+                <button onclick="closeGuestbook()" class="win98-btn text-[10px] py-0 px-1.5 text-red-900">X</button>
+            </div>
+            <form onsubmit="submitGuestbook(event)" class="p-3 bg-[#c0c0c0] space-y-2.5 text-xs">
+                <p class="text-gray-800">Leave your handle and a quick thought from whatever year you're visiting from!</p>
+                <div>
+                    <label class="block font-bold mb-1">Your Handle / Nickname:</label>
+                    <input type="text" id="gbName" required maxlength="30" placeholder="e.g., PixelTraveler98" class="win98-inset w-full px-2 py-1 text-xs focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Message:</label>
+                    <textarea id="gbMsg" required rows="3" maxlength="240" placeholder="Write something memorable..." class="win98-inset w-full px-2 py-1 text-xs focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeGuestbook()" class="win98-btn">Cancel</button>
+                    <button type="submit" class="win98-btn font-bold">Post Signature</button>
+                </div>
+            </form>
         </div>
+    </div>
 
-        <!-- Vault Body: 10 Game Selector + Live Play Stage -->
-        <div class="flex-grow overflow-y-auto p-4 sm:p-6 max-w-6xl w-full mx-auto flex flex-col gap-5">
-            <!-- 10 Creative Games Selector Grid -->
-            <div id="game-picker-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 shrink-0">
-                <!-- Populated dynamically with 10 creative games -->
+    <!-- CUSTOM RETRO MODAL: DIAL-UP CONNECTION SIMULATION & TOAST -->
+    <div id="dialUpModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center p-4 z-40">
+        <div class="win98-box w-full max-w-sm p-1">
+            <div class="win98-titlebar">
+                <span>📞 Dial-Up Networking</span>
+                <button onclick="closeDialUpModal()" class="win98-btn text-[10px] py-0 px-1.5 text-red-900">X</button>
             </div>
-
-            <!-- Active Game Play Area -->
-            <div class="flex-grow min-h-[380px] bg-zinc-900 border border-zinc-800 rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800/80">
-                    <div>
-                        <h2 id="stage-title" class="text-lg sm:text-xl font-black text-white">Select one of the 10 games above</h2>
-                        <p id="stage-desc" class="text-xs text-zinc-400">Every single one was built to prove you don't need a tutorial.</p>
-                    </div>
-                    <div id="stage-hud" class="font-mono text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-amber-400">
-                        Score: 0
-                    </div>
+            <div class="p-4 bg-[#c0c0c0] text-xs space-y-3 text-center">
+                <div class="text-3xl">☎️ 💻</div>
+                <div id="dialUpStatus" class="font-bold text-[#000080]">Dialing 1-800-555-0199...</div>
+                <div class="win98-inset p-2 bg-black text-[#00ff41] font-pixel text-sm text-left" id="dialUpLog">
+                    &gt; ATDT 555-0199<br>
+                    &gt; Initializing 56k V.90 Modem...
                 </div>
-
-                <!-- Dynamic Game Mount Point -->
-                <div id="game-mount" class="flex-grow flex items-center justify-center py-4 relative min-h-[280px]">
-                    <div class="text-center text-zinc-500 text-sm font-mono">
-                        Click any of the 10 numbered games above to start. No hand-holding included.
-                    </div>
-                </div>
-
-                <div id="stage-footer" class="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-zinc-500">
-                    <span id="stage-snark">Self-sufficiency rating: 100%</span>
-                    <button id="restart-game-btn" onclick="restartCurrentGame()" class="hidden px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold cursor-pointer">
-                        Restart Game
-                    </button>
-                </div>
+                <button onclick="closeDialUpModal()" class="win98-btn">Disconnect / Close</button>
             </div>
         </div>
     </div>
 
+    <!-- CUSTOM RETRO MESSAGE BOX (Replaces alert()) -->
+    <div id="retroToast" class="fixed bottom-4 right-4 win98-box p-1 max-w-xs hidden z-50">
+        <div class="win98-titlebar">
+            <span>ℹ️ System Message</span>
+            <button onclick="hideToast()" class="win98-btn text-[10px] py-0 px-1">X</button>
+        </div>
+        <div class="p-3 bg-[#c0c0c0] text-xs flex items-center gap-2.5">
+            <span class="text-lg">💾</span>
+            <span id="retroToastMsg" class="text-black font-medium">Action completed!</span>
+        </div>
+    </div>
+
     <script>
-        /* =========================================================================
-           SARCASM ENGINE & MODAL CONTROLS
-        ========================================================================= */
-        const sarcasmLines = [
-            "Status: Totally fine, thanks.",
-            "Warning: Unsolicited advice will be ignored.",
-            "I read the manual. Actually, no I didn't—still figured it out.",
-            "Need help? Never heard of it.",
-            "My coping mechanism is beating 10 weird mini-games solo."
-        ];
-        let sarcasmIdx = 0;
-
-        function cycleSarcasm() {
-            sarcasmIdx = (sarcasmIdx + 1) % sarcasmLines.length;
-            document.getElementById('sarcastic-ticker').textContent = sarcasmLines[sarcasmIdx];
-        }
-
-        const pokeReplies = [
-            "Ow. That didn't change my mind—I'm still good.",
-            "You poked a website and expected gratitude? Bold.",
-            "Careful, poking too much might unlock mild enthusiasm.",
-            "Still don't need help. Still clicking buttons like a gremlin.",
-            "Plot twist: the website is also unbothered."
-        ];
-        let pokeCount = 0;
-
-        function updateGoodMeter(val) {
-            const num = parseInt(val, 10);
-            const label = document.getElementById('good-meter-label');
-            const reply = document.getElementById('interactive-reply');
-
-            let verdict = "Unbothered";
-            let line = "Suspiciously calm. Go play a game before peace settles in.";
-            if (num < 25) {
-                verdict = "Dramatically Fine";
-                line = "0% help requested, 100% theatrical eye-roll.";
-            } else if (num < 60) {
-                verdict = "Selective Listener";
-                line = "I heard you. I just chose to ignore it.";
-            } else if (num < 90) {
-                verdict = "Unbothered";
-                line = "Peak self-reliance. No notes, no coaches, no backseat drivers.";
-            } else {
-                verdict = "Aggressively Good";
-                line = "So good I might even win one of these 10 games. Maybe.";
-            }
-
-            label.textContent = `${num}% — ${verdict}`;
-            reply.textContent = line;
-        }
-
-        function setMoodPreset(mode) {
-            const slider = document.getElementById('good-meter-slider');
-            const reply = document.getElementById('interactive-reply');
-            if (mode === 'unbothered') {
-                slider.value = 88;
-                updateGoodMeter(88);
-            } else if (mode === 'chaotic') {
-                slider.value = 42;
-                updateGoodMeter(42);
-                reply.textContent = "Chaos mode: open all 10 games mentally and pick the hardest one.";
-            } else if (mode === 'petty') {
-                slider.value = 96;
-                updateGoodMeter(96);
-                reply.textContent = "Petty mode: thanks for the suggestion, I'll file it under 'later'.";
-            }
-        }
-
-        function pokeThePage() {
-            pokeCount++;
-            const reply = document.getElementById('interactive-reply');
-            reply.textContent = `[Poke #${pokeCount}] ${pokeReplies[(pokeCount - 1) % pokeReplies.length]}`;
-        }
-
-        const ajuReplies = [
-            "Aju received your message, read it twice, and replied 'k' in spirit.",
-            "Aju is busy not needing help right now. Leave a funny note after the beep.",
-            "Message sent to Aju's imaginary inbox. Response time: whenever Aju feels like it.",
-            "Aju says thanks for reaching out—please don't offer advice though."
-        ];
-        let ajuPingCount = 0;
-
-        function contactAju() {
-            ajuPingCount++;
-            const box = document.getElementById('aju-contact-reply');
-            box.classList.remove('hidden');
-            box.textContent = `[Ping #${ajuPingCount}] ${ajuReplies[(ajuPingCount - 1) % ajuReplies.length]}`;
-        }
-
-        function openGamesVault() {
-            document.getElementById('games-vault-modal').classList.remove('hidden');
-            if (!currentGameId) {
-                launchGame(1);
-            }
-        }
-
-        function closeGamesVault() {
-            cleanupCurrentGame();
-            document.getElementById('games-vault-modal').classList.add('hidden');
-        }
-
-        /* =========================================================================
-           10 CREATIVE GAMES DEFINITION & LIFECYCLE
-        ========================================================================= */
-        const CREATIVE_GAMES = [
-            { id: 1, name: "Bubble Pop Rage", tag: "Reflex", desc: "Pop glowing bubbles before they shrink into nothing. Missing one judges you." },
-            { id: 2, name: "Reaction Flatline", tag: "Speed", desc: "Wait for EMERALD GREEN, then click immediately. Click early and look impatient." },
-            { id: 3, name: "Orbit Dodger", tag: "Arcade", desc: "Move your cursor or finger to dodge rogue red comets circling the center." },
-            { id: 4, name: "Math Speedrun", tag: "Brain", desc: "Solve quick arithmetic before the timer runs out. Obviously easy for someone like you." },
-            { id: 5, name: "Simon Says Chaos", tag: "Memory", desc: "Repeat the 4-pad light sequence without blinking." },
-            { id: 6, name: "Precision Stopper", tag: "Timing", desc: "Stop the sliding bar right inside the golden bullseye zone." },
-            { id: 7, name: "Color Stroop Trick", tag: "Focus", desc: "Click the INK COLOR of the word—not what the word says!" },
-            { id: 8, name: "Meteor Catcher", tag: "Catch", desc: "Slide the basket to catch golden stars and avoid spicy bombs." },
-            { id: 9, name: "Codebreaker Locks", tag: "Logic", desc: "Guess the 3-digit secret combo using Higher / Lower / Exact clues." },
-            { id: 10, name: "Click Storm 5s", tag: "Stamina", desc: "Mash the button as fast as humanly possible in 5 seconds." }
-        ];
-
-        let currentGameId = null;
-        let activeCleanup = null;
-
-        function renderGamePicker() {
-            const grid = document.getElementById('game-picker-grid');
-            grid.innerHTML = CREATIVE_GAMES.map(g => {
-                const isSelected = g.id === currentGameId;
-                return `
-                    <button onclick="launchGame(${g.id})" id="game-card-${g.id}"
-                        class="text-left p-3 rounded-2xl border transition cursor-pointer ${
-                            isSelected
-                                ? 'bg-sky-500 text-zinc-950 border-sky-400 shadow-lg shadow-sky-500/20'
-                                : 'bg-zinc-900 hover:bg-zinc-800/90 text-zinc-200 border-zinc-800'
-                        }">
-                        <div class="flex items-center justify-between text-[11px] font-mono font-bold mb-1 ${isSelected ? 'text-zinc-900' : 'text-amber-400'}">
-                            <span>GAME #${g.id}</span>
-                            <span>${g.tag}</span>
-                        </div>
-                        <div class="font-extrabold text-xs sm:text-sm leading-snug truncate">${g.name}</div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function cleanupCurrentGame() {
-            if (typeof activeCleanup === 'function') {
-                activeCleanup();
-                activeCleanup = null;
-            }
-        }
-
-        function setHud(text) {
-            document.getElementById('stage-hud').textContent = text;
-        }
-
-        function restartCurrentGame() {
-            if (currentGameId) launchGame(currentGameId);
-        }
-
-        function launchGame(id) {
-            cleanupCurrentGame();
-            currentGameId = id;
-            renderGamePicker();
-
-            const game = CREATIVE_GAMES.find(g => g.id === id);
-            document.getElementById('active-game-label').textContent = `Playing #${game.id}: ${game.name}`;
-            document.getElementById('stage-title').textContent = `${game.id}. ${game.name}`;
-            document.getElementById('stage-desc').textContent = game.desc;
-            document.getElementById('restart-game-btn').classList.remove('hidden');
-
-            const mount = document.getElementById('game-mount');
-            mount.innerHTML = '';
-
-            const runners = {
-                1: runGame1BubblePop,
-                2: runGame2Reaction,
-                3: runGame3OrbitDodger,
-                4: runGame4MathSpeedrun,
-                5: runGame5Simon,
-                6: runGame6PrecisionStopper,
-                7: runGame7Stroop,
-                8: runGame8MeteorCatcher,
-                9: runGame9Codebreaker,
-                10: runGame10ClickStorm
-            };
-
-            if (runners[id]) {
-                activeCleanup = runners[id](mount);
-            }
-            lucide.createIcons();
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 1: BUBBLE POP RAGE
-        ------------------------------------------------------------------------- */
-        function runGame1BubblePop(mount) {
-            let score = 0;
-            let misses = 0;
-            setHud('Popped: 0 | Missed: 0/5');
-
-            const arena = document.createElement('div');
-            arena.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 relative overflow-hidden';
-            mount.appendChild(arena);
-
-            const spawnInterval = setInterval(() => {
-                if (misses >= 5) return;
-                const bubble = document.createElement('button');
-                const size = 44 + Math.floor(Math.random() * 24);
-                const maxX = Math.max(20, arena.clientWidth - size - 10);
-                const maxY = Math.max(20, arena.clientHeight - size - 10);
-                bubble.style.width = size + 'px';
-                bubble.style.height = size + 'px';
-                bubble.style.left = Math.random() * maxX + 'px';
-                bubble.style.top = Math.random() * maxY + 'px';
-                bubble.className = 'absolute rounded-full bg-sky-400/90 hover:bg-amber-300 text-zinc-950 font-black text-xs flex items-center justify-center shadow-lg transition-transform cursor-pointer';
-                bubble.textContent = 'POP';
-
-                let popped = false;
-                bubble.onclick = () => {
-                    popped = true;
-                    score++;
-                    setHud(`Popped: ${score} | Missed: ${misses}/5`);
-                    bubble.remove();
-                };
-
-                arena.appendChild(bubble);
-
-                setTimeout(() => {
-                    if (!popped && bubble.parentElement) {
-                        bubble.remove();
-                        misses++;
-                        setHud(`Popped: ${score} | Missed: ${misses}/5`);
-                        if (misses >= 5) {
-                            arena.innerHTML = `<div class="h-full flex flex-col items-center justify-center p-4 text-center"><div class="text-xl font-black text-rose-400">5 Bubbles Escaped!</div><div class="text-xs font-mono text-zinc-400 mt-1">Final Score: ${score}. Still think you don't need practice?</div></div>`;
-                        }
-                    }
-                }, 1500);
-            }, 680);
-
-            return () => clearInterval(spawnInterval);
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 2: REACTION FLATLINE
-        ------------------------------------------------------------------------- */
-        function runGame2Reaction(mount) {
-            let state = 'waiting'; // waiting | ready | result
-            let startTime = 0;
-            setHud('Best: Solo Pro');
-
-            const pad = document.createElement('button');
-            pad.className = 'w-full h-72 rounded-2xl bg-rose-500/20 border-2 border-rose-500/50 flex flex-col items-center justify-center gap-2 transition cursor-pointer p-4';
-            pad.innerHTML = `<span class="text-2xl font-black text-rose-400">WAIT FOR GREEN...</span><span class="text-xs font-mono text-zinc-400">Don't jump the gun.</span>`;
-            mount.appendChild(pad);
-
-            const timer = setTimeout(() => {
-                if (state !== 'waiting') return;
-                state = 'ready';
-                startTime = performance.now();
-                pad.className = 'w-full h-72 rounded-2xl bg-emerald-500 text-zinc-950 flex flex-col items-center justify-center gap-2 transition cursor-pointer p-4';
-                pad.innerHTML = `<span class="text-3xl font-black">CLICK NOW!</span><span class="text-xs font-mono font-bold">Prove your reflexes.</span>`;
-            }, 1200 + Math.random() * 2200);
-
-            pad.onclick = () => {
-                if (state === 'waiting') {
-                    state = 'result';
-                    clearTimeout(timer);
-                    pad.className = 'w-full h-72 rounded-2xl bg-amber-400/15 border-2 border-amber-400 flex flex-col items-center justify-center gap-2 p-4';
-                    pad.innerHTML = `<span class="text-2xl font-black text-amber-400">TOO EARLY!</span><span class="text-xs font-mono text-zinc-300">Patience isn't your strong suit. Hit Restart.</span>`;
-                } else if (state === 'ready') {
-                    const ms = Math.round(performance.now() - startTime);
-                    state = 'result';
-                    setHud(`Reaction: ${ms} ms`);
-                    pad.className = 'w-full h-72 rounded-2xl bg-sky-500/15 border-2 border-sky-400 flex flex-col items-center justify-center gap-2 p-4';
-                    pad.innerHTML = `<span class="text-4xl font-black text-sky-400">${ms} ms</span><span class="text-xs font-mono text-zinc-300">${ms < 240 ? 'Suspiciously fast. Show-off.' : 'Decent. Hit Restart to try again.'}</span>`;
-                }
-            };
-
-            return () => clearTimeout(timer);
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 3: ORBIT DODGER (CANVAS)
-        ------------------------------------------------------------------------- */
-        function runGame3OrbitDodger(mount) {
-            const canvas = document.createElement('canvas');
-            canvas.className = 'game-surface bg-zinc-950 rounded-2xl border border-zinc-800';
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72';
-            wrap.appendChild(canvas);
-            mount.appendChild(wrap);
-
-            const ctx = canvas.getContext('2d');
-            canvas.width = wrap.clientWidth || 500;
-            canvas.height = 288;
-
-            let player = { x: canvas.width / 2, y: canvas.height / 2 };
-            let comets = Array.from({ length: 7 }, (_, i) => ({
-                angle: (i / 7) * Math.PI * 2,
-                radius: 45 + (i % 4) * 26,
-                speed: (i % 2 === 0 ? 1 : -1) * (0.02 + (i % 3) * 0.008)
-            }));
-            let alive = true;
-            let ticks = 0;
-            let rafId;
-
-            const moveHandler = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                player.x = clientX - rect.left;
-                player.y = clientY - rect.top;
-            };
-
-            canvas.addEventListener('pointermove', moveHandler);
-            canvas.addEventListener('touchmove', moveHandler, { passive: true });
-
-            function loop() {
-                if (!alive) return;
-                ticks++;
-                if (ticks % 10 === 0) setHud(`Survived: ${(ticks / 60).toFixed(1)}s`);
-
-                ctx.fillStyle = 'rgba(9, 9, 11, 0.35)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                const cx = canvas.width / 2;
-                const cy = canvas.height / 2;
-
-                // Core
-                ctx.fillStyle = '#27272a';
-                ctx.beginPath();
-                ctx.arc(cx, cy, 12, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Comets
-                for (const c of comets) {
-                    c.angle += c.speed;
-                    const x = cx + Math.cos(c.angle) * c.radius;
-                    const y = cy + Math.sin(c.angle) * c.radius;
-                    ctx.fillStyle = '#f43f5e';
-                    ctx.beginPath();
-                    ctx.arc(x, y, 8, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    if (Math.hypot(x - player.x, y - player.y) < 16) {
-                        alive = false;
-                        ctx.fillStyle = 'rgba(9,9,11,0.85)';
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                        ctx.fillStyle = '#fbbf24';
-                        ctx.font = 'bold 20px Inter, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.fillText(`Bonked at ${(ticks / 60).toFixed(1)}s!`, cx, cy - 6);
-                        ctx.fillStyle = '#a1a1aa';
-                        ctx.font = '12px JetBrains Mono, monospace';
-                        ctx.fillText('Click Restart Game to pretend that didn’t happen.', cx, cy + 18);
-                        return;
-                    }
-                }
-
-                // Player
-                ctx.fillStyle = '#38bdf8';
-                ctx.beginPath();
-                ctx.arc(player.x, player.y, 9, 0, Math.PI * 2);
-                ctx.fill();
-
-                rafId = requestAnimationFrame(loop);
-            }
-            rafId = requestAnimationFrame(loop);
-
-            return () => {
-                alive = false;
-                cancelAnimationFrame(rafId);
-                canvas.removeEventListener('pointermove', moveHandler);
-            };
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 4: MATH SPEEDRUN
-        ------------------------------------------------------------------------- */
-        function runGame4MathSpeedrun(mount) {
-            let score = 0;
-            let timeLeft = 15;
-            let currentAns = 0;
-            setHud(`Score: 0 | Time: ${timeLeft}s`);
-
-            const box = document.createElement('div');
-            box.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-4 p-4';
-            mount.appendChild(box);
-
-            function nextQuestion() {
-                const a = Math.floor(Math.random() * 15) + 2;
-                const b = Math.floor(Math.random() * 12) + 2;
-                const mul = Math.random() > 0.5;
-                currentAns = mul ? a * b : a + b;
-                const qText = mul ? `${a} × ${b} = ?` : `${a} + ${b} = ?`;
-
-                const opts = new Set([currentAns]);
-                while (opts.size < 4) {
-                    opts.add(currentAns + Math.floor(Math.random() * 11) - 5);
-                }
-
-                box.innerHTML = `
-                    <div class="text-3xl font-black font-mono text-white">${qText}</div>
-                    <div class="grid grid-cols-2 gap-3 w-full max-w-xs" id="math-opts"></div>
-                `;
-                const grid = box.querySelector('#math-opts');
-                [...opts].sort(() => Math.random() - 0.5).forEach(val => {
-                    const btn = document.createElement('button');
-                    btn.className = 'py-3 rounded-xl bg-zinc-900 hover:bg-sky-500 hover:text-zinc-950 border border-zinc-700 font-mono font-bold text-base transition cursor-pointer';
-                    btn.textContent = val;
-                    btn.onclick = () => {
-                        if (timeLeft <= 0) return;
-                        if (val === currentAns) {
-                            score++;
-                        } else {
-                            score = Math.max(0, score - 1);
-                        }
-                        setHud(`Score: ${score} | Time: ${timeLeft}s`);
-                        nextQuestion();
-                    };
-                    grid.appendChild(btn);
-                });
-            }
-
-            nextQuestion();
-
-            const interval = setInterval(() => {
-                timeLeft--;
-                setHud(`Score: ${score} | Time: ${timeLeft}s`);
-                if (timeLeft <= 0) {
-                    clearInterval(interval);
-                    box.innerHTML = `<div class="text-2xl font-black text-amber-400">Time's Up! Final Score: ${score}</div><div class="text-xs font-mono text-zinc-400">A calculator wasn't allowed, obviously.</div>`;
-                }
-            }, 1000);
-
-            return () => clearInterval(interval);
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 5: SIMON SAYS CHAOS
-        ------------------------------------------------------------------------- */
-        function runGame5Simon(mount) {
-            const colors = [
-                { name: 'Sky', cls: 'bg-sky-500', active: 'bg-sky-200 scale-105' },
-                { name: 'Amber', cls: 'bg-amber-400', active: 'bg-amber-100 scale-105' },
-                { name: 'Emerald', cls: 'bg-emerald-500', active: 'bg-emerald-200 scale-105' },
-                { name: 'Rose', cls: 'bg-rose-500', active: 'bg-rose-200 scale-105' }
-            ];
-            let seq = [];
-            let userIdx = 0;
-            let locked = true;
-            let timeouts = [];
-
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-4 p-4';
-            const status = document.createElement('div');
-            status.className = 'text-xs font-mono font-bold text-zinc-300';
-            const padsWrap = document.createElement('div');
-            padsWrap.className = 'grid grid-cols-2 gap-3 w-52 h-44';
-            wrap.appendChild(status);
-            wrap.appendChild(padsWrap);
-            mount.appendChild(wrap);
-
-            const btns = colors.map((c, idx) => {
-                const b = document.createElement('button');
-                b.className = `${c.cls} rounded-2xl transition-transform cursor-pointer opacity-85 hover:opacity-100`;
-                b.onclick = () => {
-                    if (locked) return;
-                    if (idx === seq[userIdx]) {
-                        userIdx++;
-                        if (userIdx === seq.length) {
-                            setHud(`Round ${seq.length} Cleared`);
-                            nextRound();
-                        }
-                    } else {
-                        locked = true;
-                        status.textContent = `Wrong pad! Made it to Round ${seq.length}.`;
-                        status.className = 'text-xs font-mono font-bold text-rose-400';
-                    }
-                };
-                padsWrap.appendChild(b);
-                return b;
-            });
-
-            function nextRound() {
-                locked = true;
-                userIdx = 0;
-                seq.push(Math.floor(Math.random() * 4));
-                setHud(`Round ${seq.length}`);
-                status.textContent = 'Watch carefully...';
-
-                seq.forEach((padIndex, i) => {
-                    const t1 = setTimeout(() => {
-                        btns[padIndex].classList.add('ring-4', 'ring-white', 'scale-105');
-                    }, (i + 1) * 550);
-                    const t2 = setTimeout(() => {
-                        btns[padIndex].classList.remove('ring-4', 'ring-white', 'scale-105');
-                        if (i === seq.length - 1) {
-                            locked = false;
-                            status.textContent = 'Your turn! Repeat the sequence.';
-                        }
-                    }, (i + 1) * 550 + 300);
-                    timeouts.push(t1, t2);
-                });
-            }
-
-            nextRound();
-            return () => timeouts.forEach(clearTimeout);
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 6: PRECISION STOPPER
-        ------------------------------------------------------------------------- */
-        function runGame6PrecisionStopper(mount) {
-            let pos = 0;
-            let dir = 1;
-            let running = true;
-            let score = 0;
-            setHud('Bullseyes: 0');
-
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-6 p-6';
-            wrap.innerHTML = `
-                <div class="w-full max-w-md h-10 bg-zinc-900 rounded-full border border-zinc-700 relative overflow-hidden">
-                    <div class="absolute top-0 bottom-0 left-[42%] w-[16%] bg-emerald-500/35 border-x border-emerald-400"></div>
-                    <div id="stopper-needle" class="absolute top-0 bottom-0 w-1.5 bg-amber-400 shadow-md" style="left: 0%"></div>
-                </div>
-                <button id="stop-btn" class="px-7 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-zinc-950 font-black text-sm cursor-pointer">
-                    STOP IN THE GREEN ZONE
-                </button>
-                <div id="stop-msg" class="text-xs font-mono text-zinc-400">Timing is everything.</div>
-            `;
-            mount.appendChild(wrap);
-
-            const needle = wrap.querySelector('#stopper-needle');
-            const stopBtn = wrap.querySelector('#stop-btn');
-            const msg = wrap.querySelector('#stop-msg');
-
-            const anim = setInterval(() => {
-                if (!running) return;
-                pos += dir * 2.2;
-                if (pos >= 98) { pos = 98; dir = -1; }
-                if (pos <= 0) { pos = 0; dir = 1; }
-                needle.style.left = pos + '%';
-            }, 16);
-
-            stopBtn.onclick = () => {
-                if (!running) {
-                    running = true;
-                    stopBtn.textContent = 'STOP IN THE GREEN ZONE';
-                    return;
-                }
-                running = false;
-                if (pos >= 42 && pos <= 58) {
-                    score++;
-                    setHud(`Bullseyes: ${score}`);
-                    msg.textContent = 'Spot on! Click button to go again.';
-                    msg.className = 'text-xs font-mono text-emerald-400 font-bold';
-                } else {
-                    msg.textContent = `Missed (${pos.toFixed(0)}%). Click button to try again.`;
-                    msg.className = 'text-xs font-mono text-rose-400 font-bold';
-                }
-                stopBtn.textContent = 'CONTINUE SLIDING';
-            };
-
-            return () => clearInterval(anim);
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 7: COLOR STROOP TRICK
-        ------------------------------------------------------------------------- */
-        function runGame7Stroop(mount) {
-            const palette = [
-                { label: 'RED', color: '#f43f5e' },
-                { label: 'BLUE', color: '#38bdf8' },
-                { label: 'GREEN', color: '#34d399' },
-                { label: 'YELLOW', color: '#fbbf24' }
-            ];
-            let score = 0;
-            let targetColor = palette[0];
-            setHud('Score: 0');
-
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-5 p-4';
-            mount.appendChild(wrap);
-
-            function drawRound() {
-                const wordObj = palette[Math.floor(Math.random() * palette.length)];
-                targetColor = palette[Math.floor(Math.random() * palette.length)];
-
-                wrap.innerHTML = `
-                    <div class="text-xs font-mono text-zinc-400">Click the <span class="text-white font-bold underline">INK COLOR</span>, not the word:</div>
-                    <div class="text-4xl font-black tracking-wider" style="color: ${targetColor.color}">${wordObj.label}</div>
-                    <div class="flex flex-wrap justify-center gap-2.5" id="stroop-btns"></div>
-                `;
-                const row = wrap.querySelector('#stroop-btns');
-                palette.forEach(p => {
-                    const b = document.createElement('button');
-                    b.className = 'px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 font-mono font-bold text-xs text-white cursor-pointer';
-                    b.textContent = p.label;
-                    b.onclick = () => {
-                        if (p.label === targetColor.label) {
-                            score++;
-                        } else {
-                            score = Math.max(0, score - 1);
-                        }
-                        setHud(`Score: ${score}`);
-                        drawRound();
-                    };
-                    row.appendChild(b);
-                });
-            }
-
-            drawRound();
-            return null;
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 8: METEOR CATCHER (CANVAS)
-        ------------------------------------------------------------------------- */
-        function runGame8MeteorCatcher(mount) {
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72';
-            const canvas = document.createElement('canvas');
-            canvas.className = 'game-surface bg-zinc-950 rounded-2xl border border-zinc-800';
-            wrap.appendChild(canvas);
-            mount.appendChild(wrap);
-
-            const ctx = canvas.getContext('2d');
-            canvas.width = wrap.clientWidth || 500;
-            canvas.height = 288;
-
-            let basketX = canvas.width / 2 - 35;
-            let items = [];
-            let score = 0;
-            let gameOver = false;
-            let frame = 0;
-            let rafId;
-            setHud('Stars: 0');
-
-            const pointerMove = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-                basketX = Math.max(0, Math.min(canvas.width - 70, x - 35));
-            };
-            canvas.addEventListener('pointermove', pointerMove);
-            canvas.addEventListener('touchmove', pointerMove, { passive: true });
-
-            function step() {
-                if (gameOver) return;
-                frame++;
-                if (frame % 36 === 0) {
-                    items.push({
-                        x: 20 + Math.random() * (canvas.width - 40),
-                        y: -10,
-                        speed: 2.4 + Math.random() * 1.8,
-                        isBomb: Math.random() < 0.28
-                    });
-                }
-
-                ctx.fillStyle = '#09090b';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Basket
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillRect(basketX, canvas.height - 24, 70, 12);
-
-                for (let i = items.length - 1; i >= 0; i--) {
-                    const it = items[i];
-                    it.y += it.speed;
-
-                    ctx.fillStyle = it.isBomb ? '#f43f5e' : '#fbbf24';
-                    ctx.beginPath();
-                    ctx.arc(it.x, it.y, 9, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Catch check
-                    if (it.y >= canvas.height - 26 && it.y <= canvas.height - 10 && it.x >= basketX && it.x <= basketX + 70) {
-                        items.splice(i, 1);
-                        if (it.isBomb) {
-                            gameOver = true;
-                            ctx.fillStyle = 'rgba(9,9,11,0.85)';
-                            ctx.fillRect(0, 0, canvas.width, canvas.height);
-                            ctx.fillStyle = '#f43f5e';
-                            ctx.font = 'bold 20px Inter, sans-serif';
-                            ctx.textAlign = 'center';
-                            ctx.fillText(`Caught a Bomb! Final Stars: ${score}`, canvas.width / 2, canvas.height / 2);
-                            return;
-                        } else {
-                            score++;
-                            setHud(`Stars: ${score}`);
-                        }
-                    } else if (it.y > canvas.height + 20) {
-                        items.splice(i, 1);
-                    }
-                }
-
-                rafId = requestAnimationFrame(step);
-            }
-            rafId = requestAnimationFrame(step);
-
-            return () => {
-                gameOver = true;
-                cancelAnimationFrame(rafId);
-                canvas.removeEventListener('pointermove', pointerMove);
-            };
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 9: CODEBREAKER LOCKS (3-DIGIT GUESSER)
-        ------------------------------------------------------------------------- */
-        function runGame9Codebreaker(mount) {
-            const secret = Math.floor(100 + Math.random() * 900);
-            let tries = 0;
-            setHud('Attempts: 0');
-
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-4 p-4 text-center';
-            wrap.innerHTML = `
-                <div class="text-xs font-mono text-zinc-400">Crack the 3-digit vault code (100–999) on your own:</div>
-                <div class="flex gap-2">
-                    <input id="lock-guess" type="number" min="100" max="999" placeholder="500" class="w-28 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 font-mono text-center text-white font-bold outline-none focus:border-amber-400">
-                    <button id="lock-btn" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-sm cursor-pointer">TRY</button>
-                </div>
-                <div id="lock-clue" class="text-sm font-mono font-bold text-sky-400 min-h-[24px]">Enter a 3-digit number.</div>
-            `;
-            mount.appendChild(wrap);
-
-            const input = wrap.querySelector('#lock-guess');
-            const btn = wrap.querySelector('#lock-btn');
-            const clue = wrap.querySelector('#lock-clue');
-
-            btn.onclick = () => {
-                const val = parseInt(input.value, 10);
-                if (isNaN(val) || val < 100 || val > 999) {
-                    clue.textContent = 'Needs to be a 3-digit number (100–999).';
-                    clue.className = 'text-sm font-mono font-bold text-rose-400';
-                    return;
-                }
-                tries++;
-                setHud(`Attempts: ${tries}`);
-                if (val === secret) {
-                    clue.textContent = `UNLOCKED (${secret}) in ${tries} tries! Pure solo genius.`;
-                    clue.className = 'text-sm font-mono font-bold text-emerald-400';
-                } else if (val < secret) {
-                    clue.textContent = `${val} is TOO LOW. Aim higher.`;
-                    clue.className = 'text-sm font-mono font-bold text-sky-400';
-                } else {
-                    clue.textContent = `${val} is TOO HIGH. Aim lower.`;
-                    clue.className = 'text-sm font-mono font-bold text-amber-400';
-                }
-            };
-
-            return null;
-        }
-
-        /* -------------------------------------------------------------------------
-           GAME 10: CLICK STORM 5S
-        ------------------------------------------------------------------------- */
-        function runGame10ClickStorm(mount) {
-            let clicks = 0;
-            let active = true;
-            let timeLeft = 5.0;
-            setHud('Clicks: 0 | 5.0s');
-
-            const wrap = document.createElement('div');
-            wrap.className = 'w-full h-72 bg-zinc-950 rounded-2xl border border-zinc-800 flex flex-col items-center justify-center gap-4 p-4';
-            const btn = document.createElement('button');
-            btn.className = 'px-8 py-5 rounded-3xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-zinc-950 font-black text-xl shadow-lg cursor-pointer transition-transform';
-            btn.textContent = 'MASH ME!';
-            const info = document.createElement('div');
-            info.className = 'text-xs font-mono text-zinc-400';
-            info.textContent = '5 seconds starts on your first click.';
-            wrap.appendChild(btn);
-            wrap.appendChild(info);
-            mount.appendChild(wrap);
-
-            let started = false;
-            let timerId = null;
-
-            btn.onclick = () => {
-                if (!active) return;
-                if (!started) {
-                    started = true;
-                    const t0 = performance.now();
-                    timerId = setInterval(() => {
-                        const elapsed = (performance.now() - t0) / 1000;
-                        timeLeft = Math.max(0, 5 - elapsed);
-                        setHud(`Clicks: ${clicks} | ${timeLeft.toFixed(1)}s`);
-                        if (timeLeft <= 0) {
-                            clearInterval(timerId);
-                            active = false;
-                            btn.disabled = true;
-                            const cps = (clicks / 5).toFixed(1);
-                            info.textContent = `Done! ${clicks} clicks (${cps} clicks/sec). Your index finger didn't ask for help either.`;
-                            info.className = 'text-xs font-mono font-bold text-emerald-400';
-                        }
-                    }, 100);
-                }
-                clicks++;
-                setHud(`Clicks: ${clicks} | ${timeLeft.toFixed(1)}s`);
-            };
-
-            return () => clearInterval(timerId);
-        }
-
-        // Initialize icons & game picker on load
+        // --- 1. Display Current Domain Automatically if Hosted ---
         window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            renderGamePicker();
+            try {
+                const host = window.location.hostname;
+                if (host && host !== '' && !host.includes('localhost') && !host.includes('127.0.0.1')) {
+                    document.getElementById('domainDisplay').textContent = window.location.href;
+                }
+            } catch (e) {
+                // Keep nostalgic fallback URL
+            }
+
+            // Increment local visitor counter subtly
+            try {
+                let count = parseInt(localStorage.getItem('retro_hit_count') || '4829', 10);
+                count += 1;
+                localStorage.setItem('retro_hit_count', count.toString());
+                document.getElementById('hitCounter').textContent = count.toString().padStart(6, '0');
+            } catch (e) {
+                // Fallback if storage blocked
+            }
         });
+
+        // --- 2. Custom Retro Message Box (No alert()) ---
+        let toastTimeout;
+        function showRetroMessage(msg) {
+            const toast = document.getElementById('retroToast');
+            const msgEl = document.getElementById('retroToastMsg');
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function hideToast() {
+            document.getElementById('retroToast').classList.add('hidden');
+        }
+
+        // --- 3. Font Size Controls for Notepad ---
+        let currentFontSize = 16;
+        function changeFontSize(delta) {
+            currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta));
+            const noteContainer = document.getElementById('noteContainer');
+            noteContainer.style.fontSize = currentFontSize + 'px';
+            showRetroMessage(`Notepad font size set to ${currentFontSize}px.`);
+        }
+
+        // --- 4. Clipboard Copy Helpers (using execCommand fallback for iFrame safety) ---
+        function copyToClipboardFallback(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showRetroMessage(successMsg);
+            } catch (err) {
+                showRetroMessage('Could not copy automatically.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyDomainLink() {
+            copyToClipboardFallback(window.location.href, 'URL copied to clipboard! Share it on AIM or MSN.');
+        }
+
+        function copyNoteText() {
+            const text = document.getElementById('noteTextBody').innerText;
+            copyToClipboardFallback(text, 'Full note text copied to clipboard!');
+        }
+
+        // --- 5. Toggle CRT Scanlines ---
+        let crtEnabled = false;
+        function toggleCRT() {
+            crtEnabled = !crtEnabled;
+            const layer = document.getElementById('crtLayer');
+            const btn = document.getElementById('crtToggleBtn');
+            if (crtEnabled) {
+                layer.classList.remove('hidden');
+                btn.textContent = 'CRT: ON';
+                btn.classList.add('active');
+                showRetroMessage('CRT Monitor Scanlines enabled.');
+            } else {
+                layer.classList.add('hidden');
+                btn.textContent = 'CRT: OFF';
+                btn.classList.remove('active');
+            }
+        }
+
+        // --- 6. Guestbook Modal & Storage ---
+        function openGuestbook() {
+            const modal = document.getElementById('guestbookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGuestbook() {
+            const modal = document.getElementById('guestbookModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitGuestbook(e) {
+            e.preventDefault();
+            const name = document.getElementById('gbName').value.trim();
+            const msg = document.getElementById('gbMsg').value.trim();
+            if (!name || !msg) return;
+
+            const container = document.getElementById('guestbookEntries');
+            const entry = document.createElement('div');
+            entry.className = 'win98-inset p-2 bg-[#fffff0]';
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+
+            // Escape HTML safely
+            const safeName = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const safeMsg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+            entry.innerHTML = `
+                <div class="flex justify-between text-[11px] text-gray-500 border-b border-gray-200 pb-1 mb-1">
+                    <span>From: <strong class="text-[#000080]">${safeName}</strong></span>
+                    <span>${dateStr}</span>
+                </div>
+                <p class="text-gray-800">${safeMsg}</p>
+            `;
+            container.prepend(entry);
+
+            document.getElementById('gbName').value = '';
+            document.getElementById('gbMsg').value = '';
+            closeGuestbook();
+            showRetroMessage('Thanks for signing the guestbook!');
+        }
+
+        // --- 7. Web Audio API Nostalgic MIDI Synth & 56k Dial-Up Sound ---
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+        let timerInterval = null;
+        let secondsElapsed = 0;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Gentle nostalgic ambient synth arpeggio (early 2000s MIDI vibe)
+        const midiNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 220.00, 261.63, 329.63, 392.00];
+        let noteIndex = 0;
+
+        function playSynthNote(freq) {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start();
+                osc.stop(ctx.currentTime + 0.68);
+            } catch (e) {}
+        }
+
+        function updateVisualizer(active) {
+            const bars = document.querySelectorAll('#visualizer div');
+            bars.forEach(bar => {
+                if (active) {
+                    const h = Math.floor(Math.random() * 18) + 3;
+                    bar.style.height = h + 'px';
+                } else {
+                    bar.style.height = '3px';
+                }
+            });
+        }
+
+        function toggleRetroMusic() {
+            if (isPlayingMusic) {
+                stopRetroMusic();
+                return;
+            }
+            isPlayingMusic = true;
+            document.getElementById('playMusicBtn').textContent = '❚❚ PAUSE';
+
+            playSynthNote(midiNotes[noteIndex % midiNotes.length]);
+            noteIndex++;
+            updateVisualizer(true);
+
+            musicInterval = setInterval(() => {
+                playSynthNote(midiNotes[noteIndex % midiNotes.length]);
+                noteIndex++;
+                updateVisualizer(true);
+            }, 450);
+
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+                const secs = String(secondsElapsed % 60).padStart(2, '0');
+                document.getElementById('trackTimer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopRetroMusic() {
+            isPlayingMusic = false;
+            clearInterval(musicInterval);
+            clearInterval(timerInterval);
+            secondsElapsed = 0;
+            document.getElementById('trackTimer').textContent = '00:00';
+            document.getElementById('playMusicBtn').textContent = '▶ PLAY MIDI';
+            updateVisualizer(false);
+        }
+
+        // --- 8. Nostalgic 56k Dial-Up Modal ---
+        function triggerDialUpModal() {
+            const modal = document.getElementById('dialUpModal');
+            const status = document.getElementById('dialUpStatus');
+            const log = document.getElementById('dialUpLog');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            status.textContent = 'Dialing ISP...';
+            log.innerHTML = '&gt; ATDT 1-800-555-0199<br>&gt; Handshaking...';
+
+            // Play a brief soft retro modem beep sequence
+            try {
+                const ctx = getAudioContext();
+                [800, 1200, 1800, 1400].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+                    gain.gain.setValueAtTime(0.03, ctx.currentTime + i * 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (i + 1) * 0.12);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.12);
+                    osc.stop(ctx.currentTime + (i + 1) * 0.12);
+                });
+            } catch (e) {}
+
+            setTimeout(() => {
+                status.textContent = 'Connected at 49,333 bps!';
+                log.innerHTML += '<br>&gt; CARRIER DETECTED<br>&gt; Welcome to the World Wide Web.';
+            }, 900);
+        }
+
+        function closeDialUpModal() {
+            const modal = document.getElementById('dialUpModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
     </script>
 </body>
 </html>
